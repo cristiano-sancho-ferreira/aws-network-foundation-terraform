@@ -265,6 +265,7 @@ resource "aws_iam_role_policy" "codebuild_policy" {
       {
         Effect = "Allow"
         Action = [
+          "s3:ListBucket",
           "s3:GetObject",
           "s3:GetObjectVersion",
           "s3:PutObject",
@@ -273,7 +274,9 @@ resource "aws_iam_role_policy" "codebuild_policy" {
         ]
         Resource = [
           "${aws_s3_bucket.codepipeline_bucket.arn}",
-          "${aws_s3_bucket.codepipeline_bucket.arn}/*"
+          "${aws_s3_bucket.codepipeline_bucket.arn}/*",
+          "arn:aws:s3:::${var.state_bucket_name}",
+          "arn:aws:s3:::${var.state_bucket_name}/*"
         ]
       },
       {

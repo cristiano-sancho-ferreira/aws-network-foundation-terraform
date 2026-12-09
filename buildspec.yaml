@@ -2,8 +2,6 @@ version: 0.2
 
 phases:
   install:
-    runtime-versions:
-      dotnet: 10.0
     commands:
       - export TF_MODULE="infra-foundation"  
       - export TF_COMMAND="apply" 
