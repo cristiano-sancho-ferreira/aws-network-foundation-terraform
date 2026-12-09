@@ -12,7 +12,7 @@ locals {
     }
   )
   application           = var.application_name
-  codebuild_assume_role = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/${var.organization_name}-codebuild-cross-account-role"
+  codebuild_assume_role = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/${var.organization_name}-cross-account-role"
 
   # Mapeamento branch → ambiente
   pipelines = {
