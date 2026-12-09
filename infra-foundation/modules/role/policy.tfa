@@ -1,0 +1,22 @@
+# Cria a policy existente
+resource "aws_iam_policy" "cross_account_policy" {
+  provider = aws.matriz
+  name        = "portal-4insights-cross-account-policy"
+  description = "Policy to allow cross account access to the role"
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid    = "AssumeRole"
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Resource = [
+          for account_id in var.account_ids :
+          "arn:aws:iam::${account_id}:role/${var.application_name}-cross-account-role"
+        ]
+      }
+    ]
+  })
+}
+
