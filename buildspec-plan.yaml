@@ -51,7 +51,7 @@ phases:
       - pwd
 
       # Inicializa o Terraform
-      - terraform init -var-file="../../$ENV.tfvars" -backend-config="region=us-east-2" -backend-config="bucket=${TF_BUCKET}" -backend-config="key=clients/$TF_ACCOUNT/$ENV/$TF_MODULE/terraform.tfstate" -migrate-state
+      - terraform init -var-file="../$ENV.tfvars" -backend-config="region=us-east-2" -backend-config="bucket=${TF_BUCKET}" -backend-config="key=clients/$TF_ACCOUNT/$ENV/$TF_MODULE/terraform.tfstate" -migrate-state
       - terraform validate
       - terraform version
 
@@ -59,12 +59,12 @@ phases:
     commands:
 
       - echo "Running Terraform plan"   
-      - terraform plan -var-file="../../$ENV.tfvars" -no-color >log.txt      
+      - terraform plan -var-file="../$ENV.tfvars" -no-color >log.txt      
       - cat log.txt
       - aws s3 cp log.txt s3://$TF_BUCKET/clients/$TF_ACCOUNT/$ENV/$TF_MODULE/plan-$(date +%Y%m%d).txt
       
       # - echo "Running Terraform $TF_COMMAND"      
-      # - terraform $TF_COMMAND -auto-approve -var-file="../../$ENV.tfvars" -parallelism=3
+      # - terraform $TF_COMMAND -auto-approve -var-file="../$ENV.tfvars" -parallelism=3
     
       # Se erro, dar um break
       - if [ $? -ne 0 ]; then exit $?; fi
