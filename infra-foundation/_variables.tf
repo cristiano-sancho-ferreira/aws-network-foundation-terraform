@@ -8,8 +8,8 @@ variable "common_tags" {
   type        = map(string)
   default = {
     ManagedBy  = "terraform"
-    Owner      = "ti.bi"
-    aws-apn-id = "pc:35vud1ns004zvfklrku6phjhy"
+    Owner      = "sancho"
+    aws-apn-id = "pc:0000000000000000000000000"
   }
 }
 

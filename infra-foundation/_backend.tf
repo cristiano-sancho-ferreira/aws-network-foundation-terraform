@@ -1,5 +1,6 @@
 # Centralizar o arquivo de controle de estado do terraform
 terraform {
+  required_version = "~> 1.15.0"
   required_providers {
     aws = {
       source  = "hashicorp/aws"

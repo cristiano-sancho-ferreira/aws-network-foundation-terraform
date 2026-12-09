@@ -34,13 +34,13 @@ module "network" {
 }
 
 
-module "s3" {
-  source            = "./modules/s3"
-  region            = var.region
-  organization_name = local.organization_name
-  environment       = var.environment
-  common_tags       = local.common_tags
-}
+# module "s3" {
+#   source            = "./modules/s3"
+#   region            = var.region
+#   organization_name = local.organization_name
+#   environment       = var.environment
+#   common_tags       = local.common_tags
+# }
 
 
 

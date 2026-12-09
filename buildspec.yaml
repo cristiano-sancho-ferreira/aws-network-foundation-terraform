@@ -6,17 +6,20 @@ phases:
       dotnet: 10.0
     commands:
       - export TF_MODULE="infra-foundation"  
-      - export TF_VERSION="1.15.9"
-      - export ENV="prd"
       - export TF_COMMAND="apply" 
-      - export TF_ORG="sancho"
-      
-      - echo "=== Configuracao ==="
-      - echo "ENV=$ENV  |  TF_COMMAND=$TF_COMMAND  |  TF_VERSION=$TF_VERSION | TF_BUCKET=$TF_BUCKET"
 
       - apt install unzip -y
       - docker --version      
       - dotnet --version
+
+      - python parameters.py wordpress $ENV
+      - ls -la
+
+      # Extrai account_client do tfvars gerado — usado nos caminhos do S3
+      - export TF_ACCOUNT=$(grep 'account_client' $ENV.tfvars | tr -d ' "' | cut -d'=' -f2)
+     
+      - echo "=== Configuracao ==="
+      - echo "ENV=$ENV  |  TF_COMMAND=$TF_COMMAND  |  TF_VERSION=$TF_VERSION |  TF_BUCKET=$TF_BUCKET |  TF_ACCOUNT=$TF_ACCOUNT"
 
       - |
         if aws s3 ls s3://${TF_BUCKET}/artifactory/terraform_${TF_VERSION}_linux_amd64.zip ; then
