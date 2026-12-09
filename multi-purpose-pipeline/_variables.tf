@@ -76,7 +76,7 @@ variable "artifact_type" {
 variable "state_bucket_name" {
   description = "Nome do bucket S3 usado para armazenar o state do Terraform e artifacts do pipeline."
   type        = string
-  default     = "vicunha-682197557619-terraform-state"
+  default     = "sancho-terraform-state"
 }
 
 variable "approval_email" {

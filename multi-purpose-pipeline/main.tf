@@ -190,7 +190,7 @@ resource "aws_codepipeline" "codepipeline" {
   }
 
   dynamic "stage" {
-    for_each = each.key == "prd" ? [1] : []
+    for_each = each.key == "prd1" ? [1] : []
     content {
       name = "Approve"
 

@@ -62,6 +62,9 @@ phases:
 
       - echo "Running Terraform $TF_COMMAND"
       - terraform $TF_COMMAND -auto-approve -var-file="../../$ENV.tfvars" -parallelism=3
+      
+      # Se erro, dar um break
+      - if [ $? -ne 0 ]; then exit $?; fi
     
   post_build:
     commands:
